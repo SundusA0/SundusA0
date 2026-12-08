@@ -2,21 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schrödinger's Gambit</title><style>
 :root{color-scheme:dark;--bg:#0c1114;--panel:#151e20;--muted:#91aaa4;--ink:#e3e9e3;--amber:#e7c98f;--line:#304844}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}main{max-width:980px;margin:0 auto;padding:30px 20px}a{color:#a7d8c5}h1{font-size:clamp(27px,5vw,45px);font-weight:500;letter-spacing:-.04em;margin:12px 0 4px}small,.muted{color:var(--muted)}.tag{font:11px monospace;letter-spacing:2px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(250px,460px) 1fr;gap:24px;margin-top:22px;align-items:start}#board{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);aspect-ratio:1;overflow:hidden;border-radius:5px}.cell{border:0;border-radius:0;position:relative;display:grid;place-items:center;font-size:clamp(25px,6vw,49px);line-height:1;padding:0;aspect-ratio:1;cursor:pointer;font-family:'DejaVu Sans','Arial Unicode MS',serif}.light{background:#53675f}.dark{background:#263835}.cell.selected{outline:3px solid var(--amber);outline-offset:-3px}.cell.available::after{content:"";position:absolute;width:12%;aspect-ratio:1;background:var(--amber);border-radius:50%;right:7%;bottom:7%}.cell .coord{position:absolute;font:9px monospace;left:3px;top:3px;color:#ccd6ce;opacity:.65}.piece-w{color:#f3e9ce;text-shadow:0 1px 2px #000}.piece-b{color:#0c1514;text-shadow:0 0 1px #d1e0d4}.ghost{opacity:.64;color:var(--amber);text-shadow:0 0 6px #e7c98f77}.pct{font:10px monospace;position:absolute;bottom:4px;color:#f8e6b9}.panel{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:16px}button,select{font:inherit;color:var(--ink);background:#233632;border:1px solid #47645c;border-radius:5px;padding:9px;cursor:pointer}button:disabled,select:disabled{opacity:.4;cursor:default}button.active{border-color:var(--amber);color:var(--amber)}.actions{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.actions button{font-size:13px}.full{width:100%;margin:6px 0}p{line-height:1.6}#status{font-weight:600;color:var(--amber)}#history{max-height:160px;overflow:auto;font:12px/1.7 monospace;color:#b5c9c2;padding-left:19px}details{margin-top:20px;color:#c2d0cb}summary{cursor:pointer}#victory{margin:18px 0;border-top:1px solid var(--line);padding-top:18px}#victory img{max-width:100%;width:280px;border-radius:5px}#victory h2{font-size:24px;font-weight:500}button:focus-visible,select:focus-visible{outline:3px solid var(--amber)}@media(max-width:680px){.layout{grid-template-columns:1fr}main{padding:18px 14px}}
 </style></head><body><main><a href="https://github.com/SundusA0">← Sundus Abdi</a><div class="tag" style="margin-top:22px">SIDE QUEST / 01</div><h1>Schrödinger's Gambit</h1><p class="muted">Six-by-six mini-chess against an automated opponent. One quantum path. No entry fee or cash prize.</p>
-<div class="layout"><section><div id="board" aria-label="Game board"></div><p class="muted" id="path"></p></section><section class="panel"><div class="tag">CONTROL</div><p id="status" role="status" aria-live="polite"></p><div class="actions"><button id="move" class="active">Move</button><button id="split">Split</button><button id="phase">Phase (Z)</button><button id="measure">Measure</button><button id="merge">Merge (H)</button></div><label for="choices">Legal actions</label><select id="choices" class="full"></select><button id="apply" class="full">Apply selected action</button><button id="reset" class="full">New game</button><div id="victory" hidden></div><div class="tag" style="margin-top:16px">MOVE LOG</div><ol id="history"></ol></section></div>
+<div class="layout"><section><div id="board" aria-label="Game board"></div><p class="muted" id="path"></p></section><section class="panel"><div class="tag">CONTROL</div><p id="status" role="status" aria-live="polite"></p><div class="actions"><button id="move" class="active">Move</button><button id="split">Split</button><button id="phase">Phase (Z)</button><button id="measure">Measure</button><button id="merge">Merge (H)</button></div><p id="instruction" class="muted" aria-live="polite"></p><div id="concession" hidden><button id="let-me-win" class="full">It’s not that serious. Let me win and get my gift.</button></div><button id="reset" class="full">New game</button><div id="victory" hidden></div><div class="tag" style="margin-top:16px">MOVE LOG</div><ol id="history"></ol></section></div>
 <details><summary>Rules & quantum model</summary><p>Capture the opposing king to win. This is a mini-chess variant, not standard chess: there is no check, castling, en passant or two-square pawn opening. Pawns promote to queens. A game draws after 100 half-moves or if no legal move exists.</p><p>Split a knight, bishop, rook or queen into an equal superposition of two legal empty destinations. Only one split piece is allowed across the board at a time. Other pieces may move only when their move is valid and its destination has the same occupancy in both branches. Either player can spend a turn measuring the path, which selects either branch with 50% probability. The split owner may instead flip the relative phase using Z. When two common empty destinations are reachable from both paths, the owner can recombine using a Hadamard operation. Positive phase selects the first output; negative phase selects the second. This is a restricted ideal two-path model, with deliberate game-specific move constraints, not a full implementation of quantum chess or a quantum hardware experiment.</p><p>The opponent uses a shallow, probability-weighted adversarial search over legal moves. It has no access to your future measurement outcomes. All computations run in your browser.</p></details></main>
 <script src="engine.js"></script><script>
 "use strict";
-let state=E.start(),mode="move",selected=null,generation=0;
+let state=E.start(),mode="move",selected=null,firstTarget=null,generation=0,conceded=false;
 const $=id=>document.getElementById(id),glyph={wK:"♔",wQ:"♕",wR:"♖",wB:"♗",wN:"♘",wP:"♙",bK:"♚",bQ:"♛",bR:"♜",bB:"♝",bN:"♞",bP:"♟"};
 const modes=["move","split","phase","measure","merge"];let filtered=[];
 function render(){
  const legal=state.turn==="w"&&!state.winner?E.legal(state):[];
- filtered=legal.filter(a=>a.type===mode&&(selected===null||!["move","split"].includes(mode)||a.i===selected));
- const available=new Set(filtered.flatMap(a=>a.type==="move"?[a.j]:a.type==="split"||a.type==="merge"?[a.a,a.b]:[]));
+ filtered=legal.filter(a=>a.type===mode&&(!["move","split"].includes(mode)||a.i===selected));
+ const quantumChoices=(mode==="split"||mode==="merge")?filtered.filter(a=>firstTarget===null||a.a===firstTarget||a.b===firstTarget):[];
+ const available=new Set(quantumChoices.flatMap(a=>firstTarget===null?[a.a,a.b]:[a.a===firstTarget?a.b:a.a]));
  $("board").replaceChildren();
  for(let i=0;i<36;i++){
   const cell=document.createElement("button"),a=state.boards[0][i],b=state.boards[1]?.[i],ghost=state.boards.length===2&&a!==b,p=a||b;
-  cell.className="cell "+((Math.floor(i/6)+i%6)%2?"dark":"light")+(selected===i?" selected":"")+(available.has(i)?" available":"");
+  cell.className="cell "+((Math.floor(i/6)+i%6)%2?"dark":"light")+(selected===i||firstTarget===i?" selected":"")+(available.has(i)?" available":"");
   cell.setAttribute("aria-label",E.label(i)+(p?" "+p:" empty")+(ghost?" uncertain":""));cell.type="button";
   const coord=document.createElement("span");coord.className="coord";coord.textContent=E.label(i);cell.append(coord);
   if(p){const span=document.createElement("span");span.className=ghost?"ghost":"piece-"+p[0];span.textContent=glyph[p];cell.append(span);}
@@ -24,20 +25,35 @@ function render(){
   cell.onclick=()=>{
    if(state.winner||state.turn!=="w")return;
    if(mode==="move"&&selected!==null){const m=filtered.find(a=>a.j===i);if(m){human(m);return;}}
-   if(["move","split"].includes(mode)){selected=selected===i?null:i;render();}
+   if(mode==="split"||mode==="merge"){
+    if(firstTarget===i){firstTarget=null;render();return;}
+    if(available.has(i)){
+     if(firstTarget===null){firstTarget=i;render();return;}
+     const action=quantumChoices.find(a=>(a.a===firstTarget&&a.b===i)||(a.b===firstTarget&&a.a===i));
+     if(action){human(action);return;}
+    }
+   }
+   if(["move","split"].includes(mode)&&legal.some(a=>a.type===mode&&a.i===i)){selected=selected===i?null:i;firstTarget=null;render();}
   };$("board").append(cell);
  }
  $("path").textContent=state.boards.length===2?"Path state: (|A⟩ "+(state.phase===1?"+":"−")+" |B⟩) / √2 · 50% / 50%":"No active superposition.";
- $("status").textContent=state.winner?(state.winner==="w"?"You won.":state.winner==="b"?"Agent wins.":"Draw."):(state.turn==="w"?"Your turn.":"Agent is calculating…");
+ $("status").textContent=state.winner?(state.winner==="w"?(conceded?"Agent conceded.":"You won."):state.winner==="b"?"Agent wins.":"Draw."):(state.turn==="w"?"Your turn.":"Agent is calculating…");
  for(const m of modes){$(m).classList.toggle("active",m===mode);$(m).disabled=!legal.some(a=>a.type===m);}
- $("choices").replaceChildren();for(let i=0;i<filtered.length;i++){const opt=document.createElement("option");opt.value=i;opt.textContent=E.describe(filtered[i]);$("choices").append(opt);}
- $("choices").disabled=!filtered.length;$("apply").disabled=!filtered.length;
+ $("concession").hidden=state.winner!=="b";
+ $("instruction").textContent=state.winner||state.turn!=="w"?"":mode==="move"?"Select your piece, then its destination.":mode==="split"?(selected===null?"Select a piece to split.":firstTarget===null?"Select the first empty destination.":"Select the second destination."):mode==="merge"?(firstTarget===null?"Select two possible recombination outputs.":"Select the second output; the relative phase determines which occurs."):"";
  const end=$("victory");end.hidden=state.winner!=="w";
  if(state.winner==="w"&&!end.childNodes.length){const tag=document.createElement("div");tag.className="tag";tag.textContent="GAME COMPLETE / VICTORY";const h=document.createElement("h2");h.textContent="Congratulations. You won nothing.";const p=document.createElement("p");p.textContent="Life isn’t fair.";const gift=document.createElement("p");gift.textContent="And my gift to you is the lesson you learned.";const img=document.createElement("img");img.src="https://media.giphy.com/media/NEvPzZ8bd1V4Y/giphy.gif";img.alt="A slow, approving nod.";end.append(tag,h,p,gift,img);}
 }
 function log(){const li=document.createElement("li");li.textContent=state.last;$("history").append(li);$("history").scrollTop=$("history").scrollHeight;}
-function human(a){state=E.play(state,a);selected=null;mode="move";log();render();if(state.winner)return;const g=generation;setTimeout(()=>{if(g!==generation||state.turn!=="b"||state.winner)return;const action=E.agent(state);if(action){state=E.play(state,action);log();}render();},180);}
-for(const m of modes)$(m).onclick=()=>{mode=m;selected=null;render();};
-$("apply").onclick=()=>{const a=filtered[Number($("choices").value)];if(a)human(a);};
-$("reset").onclick=()=>{generation++;state=E.start();mode="move";selected=null;$("history").replaceChildren();$("victory").replaceChildren();render();};render();
+function human(a){state=E.play(state,a);selected=null;firstTarget=null;mode="move";log();render();if(state.winner)return;const g=generation;setTimeout(()=>{if(g!==generation||state.turn!=="b"||state.winner)return;const action=E.agent(state);if(action){state=E.play(state,action);log();}render();},180);}
+for(const m of modes)$(m).onclick=()=>{
+ if(state.winner||state.turn!=="w")return;
+ if(m==="phase"||m==="measure"){const a=E.legal(state).find(a=>a.type===m);if(a)human(a);return;}
+ mode=m;selected=null;firstTarget=null;render();
+};
+$("let-me-win").onclick=()=>{
+ if(state.winner!=="b")return;
+ generation++;conceded=true;state={...state,winner:"w",last:"Agent: Fine. I concede."};log();render();
+};
+$("reset").onclick=()=>{generation++;state=E.start();mode="move";selected=null;firstTarget=null;conceded=false;$("history").replaceChildren();$("victory").replaceChildren();render();};render();
 </script></body></html>

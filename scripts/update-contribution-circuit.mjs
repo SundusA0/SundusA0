@@ -1,4 +1,3 @@
-// No token or third-party data service is required. Node 22+.
 import { writeFile } from 'node:fs/promises';
 const apply=(r,level)=>{
  const [x,y,z]=r;

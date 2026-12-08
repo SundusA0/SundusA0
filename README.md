@@ -8,6 +8,10 @@ The poles represent `|0⟩` and `|1⟩`. Every point on the surface describes a 
 
 The sphere is not a picture of a physical machine. It is a map of quantum information. Future fault-tolerant quantum computers will need to control many such systems, including their entanglement, while protecting information from noise. That gap between the mathematics and the physical machine is what interests me.
 
+<p align="center"><a href="https://github.com/SundusA0#contribution-graph"><img src="assets/contribution-circuit.svg" width="100%" alt="Contribution-encoded quantum circuit with simulated gate operations and final measurement probabilities"/></a></p>
+
+<sub>FIG. 02 — Seven independent qubits initialized in |0⟩. Contribution intensity selects H, X, S or T; empty days apply identity. Each gate updates the state, and the right-hand bars show the simulated probability of measuring |1⟩. The mapping is a creative encoding of activity, not a quantum algorithm or hardware experiment.</sub>
+
 ### Research
 
 - **Quantum-assisted Monte Carlo** — photon transport, amplitude estimation and device-informed noise modelling at Princess Margaret Cancer Centre.
@@ -18,6 +22,3 @@ The sphere is not a picture of a physical machine. It is a map of quantum inform
 
 - [**qae-option-pricing**](https://github.com/SundusA0/qae-option-pricing) — amplitude estimation, Monte Carlo baselines and error budgets.
 - [**nerf-replication**](https://github.com/SundusA0/nerf-replication) — PyTorch neural radiance fields, volume rendering and mesh extraction.
-
-<p align="center"><a href="https://github.com/SundusA0#contribution-graph"><img src="assets/contribution-circuit.svg" width="100%" alt="Animated circuit-inspired visualization of contribution activity"/></a></p>
-<sub>Activity mapped to seven signal traces; brighter nodes indicate higher contribution intensity. This is a data visualization, not a quantum computation.</sub>

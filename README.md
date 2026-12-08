@@ -18,3 +18,6 @@ The sphere is not a picture of a physical machine. It is a map of quantum inform
 
 - [**qae-option-pricing**](https://github.com/SundusA0/qae-option-pricing) — amplitude estimation, Monte Carlo baselines and error budgets.
 - [**nerf-replication**](https://github.com/SundusA0/nerf-replication) — PyTorch neural radiance fields, volume rendering and mesh extraction.
+
+<p align="center"><a href="https://github.com/SundusA0#contribution-graph"><img src="assets/contribution-circuit.svg" width="100%" alt="Animated circuit-inspired visualization of contribution activity"/></a></p>
+<sub>Activity mapped to seven signal traces; brighter nodes indicate higher contribution intensity. This is a data visualization, not a quantum computation.</sub>

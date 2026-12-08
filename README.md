@@ -22,3 +22,7 @@ The sphere is not a picture of a physical machine. It is a map of quantum inform
 
 - [**qae-option-pricing**](https://github.com/SundusA0/qae-option-pricing) — amplitude estimation, Monte Carlo baselines and error budgets.
 - [**nerf-replication**](https://github.com/SundusA0/nerf-replication) — PyTorch neural radiance fields, volume rendering and mesh extraction.
+
+### Side quest
+
+[**Play Schrödinger's Gambit →**](https://sundusa0.github.io/SundusA0/gambit/) — a quantum mini-chess challenge against an automated opponent. [Source and rules](https://github.com/SundusA0/SundusA0/tree/main/docs/gambit).

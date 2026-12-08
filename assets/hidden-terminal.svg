@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="474" viewBox="0 0 1020 474" role="img" aria-labelledby="title desc">
+<title id="title">The Hidden Terminal — Schrödinger's Gambit</title>
+<desc id="desc">Side quest terminal. An automated opponent awaits your challenge. Click to launch a browser-based mini-chess variant with quantum path operations.</desc>
+<style>@keyframes blink{0%,45%{opacity:1}46%,100%{opacity:0}}.cursor{animation:blink 1.25s steps(1,end) infinite}@media(prefers-reduced-motion:reduce){.cursor{animation:none}}</style>
+<defs><clipPath id="frame"><rect width="1020" height="474" rx="15"/></clipPath></defs>
+<g clip-path="url(#frame)">
+<rect width="1020" height="474" fill="#090e11"/>
+<rect width="1020" height="63" fill="#192526"/>
+<circle cx="30" cy="31" r="7.5" fill="#976a66"/><circle cx="57" cy="31" r="7.5" fill="#a29167"/><circle cx="84" cy="31" r="7.5" fill="#618e7d"/>
+<g font-family="SFMono-Regular,Consolas,Liberation Mono,monospace">
+<text x="510" y="39" font-size="21" text-anchor="middle" fill="#92aaa3">sundus@lab: ~/side-quests</text>
+<text x="39" y="120" font-size="27" fill="#a7ccbd">$ ./gambit --challenge</text>
+<text x="39" y="171" font-size="27" fill="#90a8a0">Loading opponent...</text>
+<text x="39" y="216" font-size="27" fill="#90a8a0">Agent status: <tspan fill="#b9d8c9">READY</tspan></text>
+<text x="39" y="261" font-size="27" fill="#90a8a0">Reward: [REDACTED]</text>
+<text x="39" y="315" font-size="27" fill="#e7c98f">Accept challenge? [Y/n]</text>
+<rect class="cursor" x="39" y="354" width="15" height="30" fill="#b9d8c9"/>
+<text x="39" y="444" font-size="18" fill="#67857b">SCHRÖDINGER'S GAMBIT</text>
+<text x="975" y="444" text-anchor="end" font-size="19" fill="#91aaa4">AWAITING INPUT ↗</text>
+</g>
+<rect x="702" y="123" width="48" height="48" fill="#314740"/><rect x="750" y="123" width="48" height="48" fill="#172825"/><rect x="798" y="123" width="48" height="48" fill="#314740"/><rect x="846" y="123" width="48" height="48" fill="#172825"/><rect x="894" y="123" width="48" height="48" fill="#314740"/><rect x="942" y="123" width="48" height="48" fill="#172825"/><rect x="702" y="171" width="48" height="48" fill="#172825"/><rect x="750" y="171" width="48" height="48" fill="#314740"/><rect x="798" y="171" width="48" height="48" fill="#172825"/><rect x="846" y="171" width="48" height="48" fill="#314740"/><rect x="894" y="171" width="48" height="48" fill="#172825"/><rect x="942" y="171" width="48" height="48" fill="#314740"/><rect x="702" y="219" width="48" height="48" fill="#314740"/><rect x="750" y="219" width="48" height="48" fill="#172825"/><rect x="798" y="219" width="48" height="48" fill="#314740"/><rect x="846" y="219" width="48" height="48" fill="#172825"/><rect x="894" y="219" width="48" height="48" fill="#314740"/><rect x="942" y="219" width="48" height="48" fill="#172825"/><rect x="702" y="267" width="48" height="48" fill="#172825"/><rect x="750" y="267" width="48" height="48" fill="#314740"/><rect x="798" y="267" width="48" height="48" fill="#172825"/><rect x="846" y="267" width="48" height="48" fill="#314740"/><rect x="894" y="267" width="48" height="48" fill="#172825"/><rect x="942" y="267" width="48" height="48" fill="#314740"/><rect x="702" y="315" width="48" height="48" fill="#314740"/><rect x="750" y="315" width="48" height="48" fill="#172825"/><rect x="798" y="315" width="48" height="48" fill="#314740"/><rect x="846" y="315" width="48" height="48" fill="#172825"/><rect x="894" y="315" width="48" height="48" fill="#314740"/><rect x="942" y="315" width="48" height="48" fill="#172825"/><rect x="702" y="363" width="48" height="48" fill="#172825"/><rect x="750" y="363" width="48" height="48" fill="#314740"/><rect x="798" y="363" width="48" height="48" fill="#172825"/><rect x="846" y="363" width="48" height="48" fill="#314740"/><rect x="894" y="363" width="48" height="48" fill="#172825"/><rect x="942" y="363" width="48" height="48" fill="#314740"/>
+<g transform="translate(846 267)" fill="#d5dcca" stroke="#d5dcca" stroke-linejoin="round" stroke-linecap="round">
+<path d="M0 -78V-36M-17 -64H17" stroke-width="9" fill="none"/>
+<path d="M0 -31C-38 -70 -75 -28 -52 2L-27 32H27L52 2C75 -28 38 -70 0 -31Z" stroke-width="3"/>
+<path d="M-27 30Q-39 45 -47 55H47Q39 45 27 30Z" stroke-width="3"/>
+<rect x="-53" y="55" width="106" height="12" rx="4" stroke-width="2"/>
+<path d="M-58 72H58" stroke-width="7"/>
+<path d="M-21 3Q0 16 21 3" stroke="#314740" stroke-width="3" fill="none"/>
+</g>
+<rect x="1" y="1" width="1018" height="472" rx="14" fill="none" stroke="#2a3c3a" stroke-width="2"/>
+</g></svg>

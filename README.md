@@ -25,4 +25,6 @@ The sphere is not a picture of a physical machine. It is a map of quantum inform
 
 ### Side quest
 
-[**Play Schrödinger's Gambit →**](https://sundusa0.github.io/SundusA0/gambit/) — a quantum mini-chess challenge against an automated opponent. [Source and rules](https://github.com/SundusA0/SundusA0/tree/main/docs/gambit).
+<p align="center"><a href="https://sundusa0.github.io/SundusA0/gambit/"><img src="assets/hidden-terminal.svg" width="100%" alt="Hidden Terminal — launch Schrödinger's Gambit and challenge the automated opponent"/></a></p>
+
+<sub><a href="https://sundusa0.github.io/SundusA0/gambit/">Launch game ↗</a> · <a href="https://github.com/SundusA0/SundusA0/tree/main/docs/gambit">Source</a></sub>

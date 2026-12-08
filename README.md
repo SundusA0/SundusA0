@@ -1,7 +1,3 @@
-## Contributions in the last year
-
-<a href="https://github.com/SundusA0#contribution-graph"><img src="https://ghchart.rshah.org/39d353/SundusA0" width="100%" alt="Public GitHub contribution calendar"/></a>
-
 <p align="center"><img src="assets/bloch-sphere.svg" width="100%" alt="Sundus Abdi — Bloch sphere with a precessing single-qubit state"/></p>
 
 <sub>FIG. 01 — A single qubit undergoing a Z rotation. The arrow traces its changing relative phase.</sub>

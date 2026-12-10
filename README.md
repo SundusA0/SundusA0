@@ -4,8 +4,6 @@ Applied Mathematics and Computer Science · University of Toronto
 
 I work on scientific computing, with interests in Monte Carlo methods, numerical simulation and quantum algorithms.
 
-<p align="center"><img src="assets/bloch-sphere.svg" width="65%" alt="Bloch sphere illustrating a single-qubit Z rotation"/></p>
-
 ## Research
 
 - **Princess Margaret Cancer Centre** — quantum-assisted Monte Carlo for photon transport, amplitude estimation and noise modelling.

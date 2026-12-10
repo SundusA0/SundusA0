@@ -1,8 +1,6 @@
 name: Refresh contribution circuit
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 6 * * *'
 permissions:
   contents: write
 concurrency:

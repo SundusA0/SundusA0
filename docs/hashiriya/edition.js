@@ -10,7 +10,7 @@ function route({restore=false}={}){
   const page=el?.closest('.page')||pages[0], pos=pages.indexOf(page);
   for (const p of pages) p.hidden=p!==page;
   tabs.forEach((t,i)=>{if(pos===i)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
-  document.title=(pos===0?'Who Gets Home Safely?':qs('h1',page).textContent)+' | The Daily Planet';
+  document.title=(qs('h1',page).textContent.trim())+' | The Daily Planet';
   const prev=qs('.before'), next=qs('.next');
   prev.hidden=!pos;
   if(pos){prev.href=tabs[pos-1].hash;prev.textContent='Previous · '+tabs[pos-1].lastChild.textContent.trim()}

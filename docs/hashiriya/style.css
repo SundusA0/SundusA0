@@ -110,8 +110,6 @@ h2{font:bold clamp(2rem,3.3vw,3.35rem)/1.05 var(--serif);letter-spacing:-.04em;t
 .ref .note{margin:.55rem 0 0 1.6rem;font-size:1.08rem}
 .urls{display:flex;flex-wrap:wrap;gap:.65rem 1.5rem;font-size:.78rem;letter-spacing:.04em;margin:.85rem 0 0}
 .urls a{border-bottom:1px solid var(--ink);padding-bottom:2px}
-#feedback .story{padding-top:.8rem}
-#feedback h2{font:italic normal 1.65rem/1.24 var(--serif);letter-spacing:0;text-align:center}
 .pagers{border-top:4px double;margin-top:1.6rem;padding:1.25rem 0;gap:1.2rem;font-size:.86rem}
 .next{margin-left:auto;text-align:right}
 footer{border-top:1px solid;font-weight:400;letter-spacing:.04em;padding:12px 0 8px;font-size:.75rem}
@@ -135,7 +133,7 @@ dialog .source{padding:0}
 @media(max-width:760px){
 main{padding:0 4.5vw 6px}.running{font-size:.75rem;letter-spacing:.01em;gap:8px;text-align:center;justify-content:center;padding-top:.6rem}
 .running span:last-child{display:none}.plate{display:block;padding:.85rem 0}.mast{font-size:9.88vw}.ear{display:none}
-.bar{flex-direction:column;gap:0}.bar nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}
+.bar{flex-direction:column;gap:0}.bar nav{width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch}
 nav a{justify-content:center;padding:8px 2px;letter-spacing:0;font-size:.78rem}
 nav a[aria-current]:after{height:2px;left:10%;right:10%}.tools{position:absolute;top:auto;bottom:calc(100% + 14vw + 8px);right:0;padding-left:0;border:none;display:none}
 :root{--bar:4.9rem}
@@ -228,7 +226,6 @@ nav a[aria-current]:after{display:none}
 .dyad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .dyad img{aspect-ratio:1;object-fit:contain}
 #skill .evidence .manga img{max-height:33vh}
-#feedback h2{font-size:1.65rem}
 dialog button:hover,dialog a:hover{color:white;text-decoration:underline}
 @media(max-width:1060px){
 main{padding:14px 23px;margin:0 auto}
@@ -252,7 +249,9 @@ main{padding:10px 4vw 6px}
 .edition-line,.lead-label{font-size:9px;letter-spacing:.025em;gap:3px}
 .edition-line span:nth-child(2),.lead-label span:nth-child(2){letter-spacing:.09em}
 nav a{display:block;font-size:11px;line-height:1.35;padding:8px 0;letter-spacing:-.01em}
-nav a:nth-child(3n){border-right:0}nav a:nth-child(-n+3){border-bottom:1px solid #888}
+nav a:nth-child(-n+3){grid-column:span 2;border-bottom:1px solid #888}
+nav a:nth-child(n+4){grid-column:span 3}
+nav a:nth-child(3),nav a:last-child{border-right:0}
 nav a span{display:none}.tools{display:none}
 .lead-label{padding:8px 0}.lead-label span:first-child{padding:3px 4px}
 .dek{font-size:clamp(1.1rem,4.8vw,1.6rem);padding:5px 2px 7px;line-height:1.07}
